@@ -78,5 +78,58 @@ iframe { border-radius:16px; border:1px solid #ECE7DC !important; }
 .jg-legend span { margin-right:14px; font-size:12.5px; color:#4A4E68; white-space:nowrap; }
 .jg-dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:-1px; }
 .jg-line { display:inline-block; width:18px; height:4px; border-radius:2px; margin-right:5px; vertical-align:2px; }
+
+/* readable text even if the Streamlit theme is not loaded (dark browser setting, missing config) */
+.stApp, .stApp p, .stApp li, .stApp label, .stMarkdown { color: #1F2340; }
+[data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] p, [data-testid="stWidgetLabel"] label {
+  color: #1F2340 !important; font-weight: 600 !important; opacity: 1 !important; }
+[data-testid="stExpander"] details { background: #FFFFFF !important; border: 1px solid #ECE7DC !important; border-radius: 12px !important; }
+[data-testid="stExpander"] summary, [data-testid="stExpander"] summary p, [data-testid="stExpander"] summary span {
+  color: #1F2340 !important; font-weight: 600 !important; }
+[data-testid="stExpander"] summary svg { fill: #1F2340 !important; color: #1F2340 !important; }
+[data-baseweb="select"] > div, [data-baseweb="input"], [data-baseweb="input"] > div, .stTextInput input, .stNumberInput input, textarea {
+  background: #FFFFFF !important; color: #1F2340 !important; border-color: #D9D3C5 !important; }
+[data-baseweb="select"] span, [data-baseweb="select"] div, [data-baseweb="select"] svg { color: #1F2340 !important; }
+[data-baseweb="select"] input::placeholder, input::placeholder { color: #6B6F86 !important; }
+[data-baseweb="popover"] li, [data-baseweb="menu"] li { background: #FFFFFF !important; color: #1F2340 !important; }
+[data-baseweb="tag"] { background: #EEEDFE !important; }
+[data-baseweb="tag"] span { color: #3C3489 !important; }
+button[data-testid^="stBaseButton-segmented_control"] { background: #FFFFFF !important; border-color: #D9D3C5 !important; }
+button[data-testid^="stBaseButton-segmented_control"] p { color: #1F2340 !important; }
+button[data-testid="stBaseButton-segmented_controlActive"] { background: #1F2340 !important; border-color: #1F2340 !important; }
+button[data-testid="stBaseButton-segmented_controlActive"] p { color: #FFFFFF !important; }
+.stButton > button[kind="secondary"], .stFormSubmitButton > button[kind="secondary"] { background: #FFFFFF !important; color: #1F2340 !important; border-color: #D9D3C5 !important; }
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p { color: #4A4E68 !important; }
+[data-testid="stForm"] { background: #FFFFFF; border-color: #ECE7DC !important; }
+[data-testid="stSelectbox"] div, [data-testid="stMultiSelect"] div, [data-testid="stNumberInput"] div,
+[data-testid="stNumberInput"] input, [data-testid="stTextInput"] div, [data-testid="stTextInput"] input {
+  background-color: #FFFFFF !important; color: #1F2340 !important; }
+[data-testid="stSelectbox"] svg, [data-testid="stMultiSelect"] svg, [data-testid="stNumberInput"] svg { color: #1F2340 !important; fill: #1F2340 !important; }
+[data-testid="stNumberInput"] button { background: #F3F0E8 !important; color: #1F2340 !important; }
+[data-testid="stButtonGroup"] button { background: #FFFFFF !important; border-color: #D9D3C5 !important; color: #1F2340 !important; }
+[data-testid="stButtonGroup"] button p { color: #1F2340 !important; }
+[data-testid="stButtonGroup"] button[kind$="Active"], [data-testid="stButtonGroup"] button[aria-checked="true"] { background: #1F2340 !important; border-color: #1F2340 !important; }
+[data-testid="stButtonGroup"] button[kind$="Active"] p, [data-testid="stButtonGroup"] button[aria-checked="true"] p { color: #FFFFFF !important; }
+button[data-testid="stBaseButton-secondary"] { background: #FFFFFF !important; color: #1F2340 !important; border-color: #D9D3C5 !important; }
+button[data-testid="stBaseButton-secondary"] p { color: #1F2340 !important; }
+.stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5, .stApp h6,
+.stApp h1 span, .stApp h2 span, .stApp h3 span, .stApp h4 span { color: #1F2340 !important; }
+.jg-row, .jg-card, .jg-steps, .jg-stat, .jg-say-bubble { color: #1F2340; }
+.jg-row b, .jg-card b, .jg-card p, .jg-steps li b { color: #1F2340 !important; }
+button[kind^="primary"], button[data-testid^="stBaseButton-primary"] { background: #1F2340 !important; border-color: #1F2340 !important; }
+button[kind^="primary"] *, button[data-testid^="stBaseButton-primary"] * { color: #FFFFFF !important; }
+[data-testid="stMultiSelectTagsContainer"] span[role="group"] > span, [data-testid="stMultiSelectTagsContainer"] [data-baseweb="tag"] {
+  background: #1F2340 !important; }
+[data-testid="stMultiSelectTagsContainer"] span[role="group"] *, [data-testid="stMultiSelectTagsContainer"] [data-baseweb="tag"] * {
+  color: #FFFFFF !important; fill: #FFFFFF !important; background: transparent; }
+/* simple HTML tables (readable in any theme) */
+table.jg-table { width: 100%; border-collapse: collapse; background: #FFFFFF; border: 1px solid #ECE7DC; border-radius: 12px; overflow: hidden; font-size: 14px; }
+table.jg-table th { background: #F3F0E8; color: #1F2340 !important; text-align: left; padding: 9px 12px; font-weight: 700; border-bottom: 1px solid #ECE7DC; }
+table.jg-table td { color: #1F2340 !important; padding: 8px 12px; border-bottom: 1px solid #F0ECE3; }
+table.jg-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.jg-table td.mono { font-weight: 700; color: #3C3489 !important; }
+.stApp input, .stApp textarea { color: #1F2340 !important; -webkit-text-fill-color: #1F2340 !important; caret-color: #1F2340 !important; }
+.stApp input::placeholder, .stApp textarea::placeholder { color: #6B6F86 !important; -webkit-text-fill-color: #6B6F86 !important; }
 </style>
+
 """
