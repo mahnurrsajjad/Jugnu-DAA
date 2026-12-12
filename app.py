@@ -66,6 +66,20 @@ def show_map(m, height):
     components.html(m.get_root().render(), height=height + 4)
 
 
+def html_table(df, num_cols=(), mono_cols=()):
+    """Render a small DataFrame as a plain HTML table that stays readable in any theme."""
+    import html as _h
+    head = "".join(f"<th>{_h.escape(str(c))}</th>" for c in df.columns)
+    rows = []
+    for _, r in df.iterrows():
+        cells = []
+        for c in df.columns:
+            cls = "num" if c in num_cols else ("mono" if c in mono_cols else "")
+            cells.append(f'<td class="{cls}">{_h.escape(str(r[c]))}</td>')
+        rows.append("<tr>" + "".join(cells) + "</tr>")
+    st.markdown(f'<table class="jg-table"><tr>{head}</tr>{"".join(rows)}</table>', unsafe_allow_html=True)
+
+
 def stat(col, number, label):
     col.markdown(f'<div class="jg-stat"><div class="bar"></div><div class="n">{number}</div><div class="l">{label}</div></div>',
                  unsafe_allow_html=True)
@@ -148,7 +162,7 @@ with tab_route:
                     "Algorithm": name, "Cost": round(r["cost"], 3),
                     "Work done": f'{r["explored"]} {what}', "Time (ms)": round(ms, 3),
                 } for name, r, ms, what in rows])
-                st.dataframe(df, hide_index=True, width="stretch")
+                html_table(df, num_cols=("Cost", "Time (ms)"))
                 if len({round(r["cost"], 6) for _, r, _, _ in rows}) == 1:
                     st.markdown('<span class="jg-ok">All four agree on the same cost, so this route is '
                                 'the true best.</span>', unsafe_allow_html=True)
@@ -357,7 +371,7 @@ with tab_engine:
         ["0/1 Knapsack", "Send vehicles", "Dynamic Programming", "O(n·C)", "O(n·C)"],
         ["Greedy allocation", "Send vehicles", "Greedy", "O(n log n + n·k)", "O(n)"],
     ], columns=["Algorithm", "Used in", "Technique", "Time", "Space"])
-    st.dataframe(algo, hide_index=True, width="stretch")
+    html_table(algo, mono_cols=("Time", "Space"))
     st.caption("V = places, E = roads, n = groups, C = vehicle seats, k = vehicles. "
                "Merge sort: T(n) = 2T(n/2) + n → Master Theorem case 2 → Θ(n log n).")
 
@@ -377,7 +391,9 @@ with tab_engine:
                 x=alt.X("Places:Q"), y=alt.Y("ms:Q", scale=alt.Scale(type="log"), title="time (ms, log scale)"),
                 color=alt.Color("Algorithm:N", scale=alt.Scale(
                     domain=["A*", "Brute force", "Dijkstra", "Floyd (build)"],
-                    range=["#6E66E8", "#E5603F", "#2F80ED", "#E8A33D"]))).properties(height=300)
+                    range=["#6E66E8", "#E5603F", "#2F80ED", "#E8A33D"]))).properties(height=300, background="#FFFFFF"
+                ).configure_axis(labelColor="#1F2340", titleColor="#1F2340", gridColor="#ECE7DC", domainColor="#B9BDD3"
+                ).configure_legend(labelColor="#1F2340", titleColor="#1F2340").configure_view(stroke="#ECE7DC")
             st.altair_chart(chart, width="stretch")
             st.caption("Brute force only runs up to 14 places; after that it gets far too slow. "
                        "A* usually checks fewer places than Dijkstra (A* vs Dijkstra): "
@@ -391,7 +407,7 @@ with tab_engine:
             df = pd.DataFrame(st.session_state.bench2_rows)
             df["DP ms"] = df["DP ms"].round(3)
             df["Greedy ms"] = df["Greedy ms"].round(3)
-            st.dataframe(df, hide_index=True, width="stretch")
+            html_table(df, num_cols=tuple(df.columns))
             st.caption("DP is more accurate, Greedy is much faster. For big real-time cases, Greedy wins.")
 
     with st.expander("Floyd–Warshall distance table for this disaster"):
