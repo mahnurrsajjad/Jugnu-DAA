@@ -44,8 +44,7 @@ def build_map(graph, disaster, route=None, start=None, old_route=None):
     lats = [p.lat for p in graph.places.values()]
     lons = [p.lon for p in graph.places.values()]
     m = folium.Map(location=[sum(lats) / len(lats), sum(lons) / len(lons)], zoom_start=13.25,
-                   tiles="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-                   attr="&copy; OpenStreetMap contributors &copy; CARTO", zoom_snap=0.25)
+                   tiles="OpenStreetMap", zoom_snap=0.25)
     bounds = [[min(lats), min(lons)], [max(lats), max(lons)]]
     # A map inside a hidden tab is drawn at size 0. Re-measure it whenever it becomes visible.
     m.get_root().html.add_child(Element(f"""<script>
