@@ -1,63 +1,60 @@
 """
 SQLite storage for places, roads, vehicles and people.
 The database file (jugnu.db) is created and filled the first time the app runs.
-Coordinates are approximate positions in Wah Cantt / Taxila.
+Coordinates are real positions in Wah Cantt / Taxila (OpenStreetMap / Wikipedia).
 """
 import os
 import sqlite3
 
 from core.graph import CityGraph, Place, Road, haversine_km
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "jugnu.db")
+DB_PATH = os.path.join(os.path.dirname(__file__), "jugnu_v2.db")
 ROAD_FACTOR = 1.3   # real roads are ~30% longer than a straight line
 
 PLACES = [
     # id, name, kind, lat, lon, [disasters where this safe zone is NOT safe]
-    (1, "COMSATS Wah Campus", "campus", 33.7487, 72.7780),
-    (2, "POF Hospital", "hospital", 33.7790, 72.7440),
-    (3, "Wah Cantt Chowk", "area", 33.7714, 72.7518),
-    (4, "Lalarukh Colony", "area", 33.7860, 72.7560),
-    (5, "POF Factories", "industrial", 33.7930, 72.7650),
-    (6, "University of Wah", "campus", 33.7600, 72.7350),
-    (7, "Wah Sports Ground", "shelter", 33.7650, 72.7450, "flood"),
-    (8, "Wah Gardens", "shelter", 33.8013, 72.7010, "flood"),
-    (9, "GT Road Junction", "area", 33.7550, 72.7650),
-    (10, "Nullah Bridge", "landmark", 33.7520, 72.7900),
-    (11, "HIT Taxila", "industrial", 33.7640, 72.8050),
-    (12, "UET Taxila", "shelter", 33.7660, 72.8250),
-    (13, "Taxila Bazaar", "area", 33.7420, 72.8050),
-    (14, "Taxila Railway Station", "landmark", 33.7390, 72.7930),
-    (15, "THQ Hospital Taxila", "hospital", 33.7385, 72.8140, "earthquake"),
-    (16, "Taxila Museum", "landmark", 33.7457, 72.8290),
-    (17, "Old Wah Village", "area", 33.7950, 72.7150),
+    # Coordinates come from OpenStreetMap / Wikipedia.
+    (1, "COMSATS Wah Campus", "campus", 33.74444, 72.78659),
+    (2, "POF Hospital", "hospital", 33.75074, 72.78444, "fire"),
+    (3, "Wah Cantt Railway Station", "landmark", 33.75817, 72.79295),
+    (4, "University of Wah", "campus", 33.74170, 72.79084),
+    (5, "POF Factories", "industrial", 33.77175, 72.77036),
+    (6, "Wah Cantt Centre", "area", 33.77080, 72.75190),
+    (7, "Lalarukh", "area", 33.78490, 72.72870),
+    (8, "Wah General Hospital", "hospital", 33.77702, 72.71284),
+    (9, "Wah Gardens", "shelter", 33.80130, 72.70104, "flood"),
+    (10, "Christian Hospital Taxila", "hospital", 33.74601, 72.80336, "earthquake"),
+    (11, "Taxila City", "area", 33.73730, 72.80064),
+    (12, "Taxila Railway Station", "landmark", 33.74200, 72.81450),
+    (13, "Taxila Museum Lawns", "shelter", 33.74590, 72.81860),
+    (14, "HITEC University", "shelter", 33.72509, 72.81983),
+    (15, "UET Taxila", "shelter", 33.76600, 72.82500, "flood"),
 ]
 
 ROADS = [
     # a, b, traffic, flood, fire, earthquake
-    (1, 9, 0.5, 0.2, 0.1, 0.2),
-    (1, 10, 0.3, 0.9, 0.1, 0.6),
-    (9, 3, 0.6, 0.2, 0.1, 0.2),
-    (9, 7, 0.3, 0.1, 0.1, 0.1),
-    (3, 2, 0.5, 0.1, 0.2, 0.3),
-    (3, 4, 0.3, 0.1, 0.3, 0.2),
-    (3, 7, 0.2, 0.1, 0.1, 0.1),
-    (4, 5, 0.2, 0.1, 0.9, 0.3),
-    (4, 2, 0.3, 0.1, 0.4, 0.2),
-    (2, 17, 0.2, 0.3, 0.1, 0.4),
-    (17, 8, 0.1, 0.5, 0.1, 0.2),
-    (6, 7, 0.2, 0.1, 0.1, 0.1),
-    (6, 2, 0.3, 0.1, 0.1, 0.2),
-    (6, 17, 0.2, 0.4, 0.1, 0.3),
-    (5, 11, 0.3, 0.2, 0.9, 0.3),
-    (10, 11, 0.3, 0.8, 0.3, 0.6),
-    (10, 14, 0.4, 0.9, 0.1, 0.5),
-    (9, 14, 0.5, 0.3, 0.1, 0.4),
-    (14, 13, 0.7, 0.4, 0.2, 0.7),
-    (11, 12, 0.2, 0.2, 0.5, 0.2),
-    (13, 15, 0.8, 0.3, 0.2, 0.6),
-    (13, 11, 0.4, 0.3, 0.4, 0.4),
-    (15, 16, 0.3, 0.2, 0.1, 0.4),
-    (16, 12, 0.2, 0.2, 0.1, 0.3),
+    (1, 2, 0.4, 0.2, 0.5, 0.2),
+    (1, 4, 0.3, 0.2, 0.2, 0.2),
+    (2, 3, 0.3, 0.3, 0.4, 0.3),
+    (2, 5, 0.4, 0.1, 0.9, 0.3),
+    (3, 5, 0.3, 0.2, 0.8, 0.3),
+    (5, 6, 0.4, 0.2, 0.7, 0.2),
+    (2, 6, 0.5, 0.2, 0.4, 0.2),
+    (6, 7, 0.5, 0.3, 0.2, 0.3),
+    (7, 8, 0.4, 0.3, 0.1, 0.3),
+    (8, 9, 0.2, 0.7, 0.1, 0.2),
+    (7, 9, 0.3, 0.6, 0.1, 0.3),
+    (4, 11, 0.6, 0.4, 0.2, 0.4),
+    (1, 11, 0.5, 0.8, 0.2, 0.4),
+    (11, 10, 0.6, 0.3, 0.2, 0.5),
+    (10, 12, 0.5, 0.3, 0.2, 0.5),
+    (11, 12, 0.7, 0.4, 0.2, 0.6),
+    (4, 10, 0.5, 0.4, 0.2, 0.4),
+    (12, 13, 0.3, 0.2, 0.1, 0.3),
+    (12, 14, 0.3, 0.3, 0.1, 0.3),
+    (13, 14, 0.2, 0.2, 0.1, 0.2),
+    (13, 15, 0.2, 0.3, 0.2, 0.3),
+    (3, 15, 0.3, 0.5, 0.2, 0.4),
 ]
 
 VEHICLES = [
@@ -69,19 +66,19 @@ VEHICLES = [
 
 PEOPLE = [
     # name, group, place_id, minutes_left, risk, count
-    ("Ahmed family", "general", 13, 60, 0.4, 5),
-    ("Grandma Nani", "elderly", 4, 35, 0.6, 2),
-    ("Bilal (leg injury)", "injured", 10, 20, 0.9, 1),
-    ("Govt school kids", "children", 14, 45, 0.5, 14),
-    ("Sana and baby", "children", 3, 40, 0.3, 2),
+    ("Ahmed family", "general", 11, 60, 0.4, 5),
+    ("Grandma Nani", "elderly", 7, 35, 0.6, 2),
+    ("Bilal (leg injury)", "injured", 3, 20, 0.9, 1),
+    ("Govt school kids", "children", 12, 45, 0.5, 14),
+    ("Sana and baby", "children", 6, 40, 0.3, 2),
     ("Factory workers", "general", 5, 30, 0.8, 9),
-    ("Mr. Khan (heart patient)", "injured", 9, 25, 0.5, 1),
-    ("Old age home", "elderly", 17, 50, 0.4, 7),
+    ("Mr. Khan (heart patient)", "injured", 4, 25, 0.5, 1),
+    ("Old age home", "elderly", 7, 50, 0.4, 7),
     ("COMSATS hostel", "general", 1, 70, 0.3, 12),
-    ("Shopkeepers", "general", 13, 80, 0.3, 6),
-    ("Burn victims", "injured", 11, 15, 0.9, 3),
-    ("Retired couple", "elderly", 16, 55, 0.2, 2),
-    ("Madrasa students", "children", 13, 50, 0.4, 10),
+    ("Shopkeepers", "general", 11, 80, 0.3, 6),
+    ("Burn victims", "injured", 5, 15, 0.9, 3),
+    ("Retired couple", "elderly", 6, 55, 0.2, 2),
+    ("Madrasa students", "children", 11, 50, 0.4, 10),
 ]
 
 
